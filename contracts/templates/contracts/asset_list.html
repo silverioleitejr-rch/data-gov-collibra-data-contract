@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Assets - Collibra{% endblock %}
+{% block content %}
+<h1>Listar Assets (UUIDs)</h1>
+<form method="get">
+    <label>{{ form.type_name.label }}</label>{{ form.type_name }}
+    <label>{{ form.name.label }}</label>{{ form.name }}
+    <label>{{ form.domain_id.label }}</label>{{ form.domain_id }}
+    <label>{{ form.community_id.label }}</label>{{ form.community_id }}
+    <label>{{ form.limit.label }}</label>{{ form.limit }}
+    <button type="submit">Buscar</button>
+</form>
+
+{% if error %}
+    <div class="msg error">{{ error }}</div>
+{% endif %}
+
+{% if assets %}
+<table>
+    <thead>
+        <tr><th>UUID</th><th>Name</th><th>Type</th><th>Domain</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+    {% for a in assets %}
+        <tr>
+            <td><code>{{ a.id }}</code></td>
+            <td>{{ a.name }}</td>
+            <td>{{ a.type.name }}</td>
+            <td>{{ a.domain.name }}</td>
+            <td>{{ a.status.name }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+    <p class="muted">Nenhum resultado. Ajuste os filtros e busque.</p>
+{% endif %}
+{% endblock %}

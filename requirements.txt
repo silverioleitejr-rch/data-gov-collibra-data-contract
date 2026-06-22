@@ -1,0 +1,15 @@
+Django>=5.0,<5.1
+djangorestframework>=3.15,<3.16
+requests>=2.31
+jsonschema>=4.21
+python-dotenv>=1.0
+dj-database-url>=2.1
+psycopg2-binary>=2.9
+gunicorn>=21.2
+
+# Dev / quality gate (see GEMINI.md §5, §7)
+pytest>=8.0
+pytest-django>=4.8
+ruff>=0.4
+black>=24.0
+isort>=5.13

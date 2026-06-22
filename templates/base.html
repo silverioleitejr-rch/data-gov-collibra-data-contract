@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Collibra Data Contract{% endblock %}</title>
+    <style>
+        :root { color-scheme: light dark; }
+        body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+               margin: 0; background: #0f1115; color: #e6e6e6; }
+        header { background: #161a22; padding: 1rem 1.5rem; border-bottom: 1px solid #262b36; }
+        header a { color: #9cc4ff; text-decoration: none; margin-right: 1.25rem; font-weight: 600; }
+        main { max-width: 1000px; margin: 1.5rem auto; padding: 0 1.25rem; }
+        h1 { font-size: 1.4rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid #262b36; font-size: .9rem; }
+        th { color: #9aa3b2; font-weight: 600; }
+        form { background: #161a22; padding: 1rem; border: 1px solid #262b36; border-radius: 8px; }
+        label { display: block; margin: .5rem 0 .2rem; font-size: .85rem; color: #9aa3b2; }
+        input[type=text], input[type=number], input[type=file] {
+            width: 100%; padding: .45rem; background: #0f1115; color: #e6e6e6;
+            border: 1px solid #2c3340; border-radius: 6px; box-sizing: border-box; }
+        button { margin-top: .9rem; padding: .55rem 1.1rem; background: #2563eb; color: #fff;
+                 border: 0; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .msg { padding: .6rem .8rem; border-radius: 6px; margin: .4rem 0; font-size: .9rem; }
+        .msg.error { background: #3a1f23; color: #ffb4b4; }
+        .msg.success { background: #15321f; color: #a7f3c0; }
+        code, pre { background: #0b0d12; border: 1px solid #262b36; border-radius: 6px; }
+        pre { padding: .8rem; overflow:auto; font-size: .85rem; }
+        .muted { color: #6b7280; }
+    </style>
+</head>
+<body>
+<header>
+    <a href="{% url 'contracts:asset_list' %}">Assets</a>
+    <a href="{% url 'contracts:publish' %}">Publicar Contract</a>
+    <a href="{% url 'contracts:execution_list' %}">Execuções</a>
+</header>
+<main>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="msg {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

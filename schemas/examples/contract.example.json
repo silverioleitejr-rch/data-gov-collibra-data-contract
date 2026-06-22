@@ -1,0 +1,32 @@
+{
+  "dataContract": {
+    "name": "Contrato - vendas.fato_pedidos",
+    "version": "1.0.0",
+    "description": "Data Contract da tabela de pedidos de vendas.",
+    "owner": "data-team-vendas@empresa.com",
+    "status": "Active",
+    "target": {
+      "objectType": "Table",
+      "assetUuid": "00000000-0000-0000-0000-000000000000",
+      "fullName": "DW.VENDAS.FATO_PEDIDOS"
+    },
+    "domain": {
+      "name": "Vendas",
+      "community": "Data Governance"
+    },
+    "sla": {
+      "availability": "99.9%",
+      "freshness": "Atualizacao diaria ate 06:00 UTC",
+      "retention": "365 dias",
+      "supportContact": "suporte-dados@empresa.com"
+    },
+    "schema": [
+      { "column": "id_pedido", "type": "BIGINT", "nullable": false, "pii": false },
+      { "column": "valor_total", "type": "DECIMAL(18,2)", "nullable": false, "pii": false }
+    ],
+    "quality": [
+      { "rule": "id_pedido unico", "dimension": "Uniqueness" },
+      { "rule": "valor_total >= 0", "dimension": "Validity" }
+    ]
+  }
+}

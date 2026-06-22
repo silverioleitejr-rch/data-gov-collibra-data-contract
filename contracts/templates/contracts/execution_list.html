@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Execuções{% endblock %}
+{% block content %}
+<h1>Histórico de Execuções</h1>
+{% if executions %}
+<table>
+    <thead>
+        <tr><th>Quando</th><th>Contract</th><th>Status</th><th>Dry run</th>
+            <th>Asset</th><th>Table</th><th>Relation</th></tr>
+    </thead>
+    <tbody>
+    {% for e in executions %}
+        <tr>
+            <td>{{ e.created_at|date:"Y-m-d H:i" }}</td>
+            <td>{{ e.contract_name }}</td>
+            <td>{{ e.get_status_display }}</td>
+            <td>{{ e.dry_run }}</td>
+            <td><code>{{ e.asset_id }}</code></td>
+            <td><code>{{ e.table_asset_id }}</code></td>
+            <td><code>{{ e.relation_id }}</code></td>
+        </tr>
+        {% if e.error %}<tr><td colspan="7" class="msg error">{{ e.error }}</td></tr>{% endif %}
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+    <p class="muted">Nenhuma execução registrada.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Publicar Data Contract{% endblock %}
+{% block content %}
+<h1>Publicar Data Contract</h1>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label>{{ form.file.label }}</label>{{ form.file }}
+    <p class="muted">{{ form.file.help_text }}</p>
+    <label>{{ form.dry_run }} {{ form.dry_run.label }}</label>
+    <button type="submit">Publicar</button>
+</form>
+
+{% if result %}
+<h2>Resultado</h2>
+<table>
+    <tr><th>Contract</th><td>{{ result.contract_name }}</td></tr>
+    <tr><th>Dry run</th><td>{{ result.dry_run }}</td></tr>
+    <tr><th>Asset ID</th><td><code>{{ result.asset_id }}</code></td></tr>
+    <tr><th>Table Asset ID</th><td><code>{{ result.table_asset_id }}</code></td></tr>
+    <tr><th>Relation ID</th><td><code>{{ result.relation_id }}</code></td></tr>
+    <tr><th>Created / Updated / Related</th>
+        <td>{{ result.created }} / {{ result.updated }} / {{ result.related }}</td></tr>
+</table>
+<h3>Mensagens</h3>
+<pre>{% for m in result.messages %}{{ m }}
+{% endfor %}</pre>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,65 @@
+# Ona tasks & services for the Django application.
+# Docs: https://ona.com/docs/ona/configuration/tasks-and-services/overview
+#
+# Conventions (see GEMINI.md):
+#   - virtualenv in .venv
+#   - quality gate: ruff + black + pytest
+
+services:
+  django:
+    name: Django dev server
+    description: Runs the Django development server.
+    triggeredBy:
+      - postDevcontainerStart
+      - manual
+    commands:
+      # Reuses the venv created by the setup task; recreates it if missing
+      # so the service can start standalone.
+      start: |
+        if [ ! -d .venv ]; then
+          python3 -m venv .venv
+          . .venv/bin/activate
+          pip install --upgrade pip
+          pip install -r requirements.txt
+        else
+          . .venv/bin/activate
+        fi
+        python manage.py migrate --noinput
+        python manage.py runserver 0.0.0.0:8000
+      ready: curl -sf http://localhost:8000/ >/dev/null
+
+tasks:
+  setup:
+    name: Setup (venv + deps + migrate)
+    description: Creates the virtualenv, installs dependencies and applies migrations.
+    triggeredBy:
+      - postDevcontainerStart
+    command: |
+      python3 -m venv .venv
+      . .venv/bin/activate
+      pip install --upgrade pip
+      pip install -r requirements.txt
+      python manage.py migrate --noinput
+
+  test:
+    name: Run tests
+    description: Runs the pytest suite (CollibraClient is mocked).
+    triggeredBy:
+      - manual
+    dependsOn:
+      - setup
+    command: |
+      . .venv/bin/activate
+      pytest
+
+  lint:
+    name: Lint & format check
+    description: Runs the quality gate (ruff + black --check).
+    triggeredBy:
+      - manual
+    dependsOn:
+      - setup
+    command: |
+      . .venv/bin/activate
+      ruff check .
+      black --check .
