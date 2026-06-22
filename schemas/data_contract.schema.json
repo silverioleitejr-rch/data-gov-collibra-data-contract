@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://datagov/collibra/data_contract.schema.json",
+  "title": "Data Contract",
+  "type": "object",
+  "required": ["dataContract"],
+  "additionalProperties": false,
+  "properties": {
+    "dataContract": {
+      "type": "object",
+      "required": ["name", "target", "domain"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string" },
+        "description": { "type": "string" },
+        "owner": { "type": "string" },
+        "status": { "type": "string" },
+        "target": {
+          "type": "object",
+          "required": ["objectType"],
+          "additionalProperties": false,
+          "properties": {
+            "objectType": { "type": "string", "const": "Table" },
+            "assetUuid": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+            },
+            "fullName": { "type": "string" }
+          },
+          "anyOf": [
+            { "required": ["assetUuid"] },
+            { "required": ["fullName"] }
+          ]
+        },
+        "domain": {
+          "type": "object",
+          "required": ["name"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "community": { "type": "string" },
+            "id": { "type": "string" }
+          }
+        },
+        "sla": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "availability": { "type": "string" },
+            "freshness": { "type": "string" },
+            "retention": { "type": "string" },
+            "supportContact": { "type": "string" }
+          }
+        },
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["column", "type"],
+            "additionalProperties": false,
+            "properties": {
+              "column": { "type": "string" },
+              "type": { "type": "string" },
+              "nullable": { "type": "boolean" },
+              "pii": { "type": "boolean" }
+            }
+          }
+        },
+        "quality": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["rule"],
+            "additionalProperties": false,
+            "properties": {
+              "rule": { "type": "string" },
+              "dimension": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
